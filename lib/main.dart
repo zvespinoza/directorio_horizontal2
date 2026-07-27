@@ -26,6 +26,8 @@ class Directoriohorizontal extends StatefulWidget {
 }
 
 class _DirectoriohorizontalState extends State<Directoriohorizontal> {
+  bool feliz = true;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -80,8 +82,21 @@ class _DirectoriohorizontalState extends State<Directoriohorizontal> {
               child: ListView(
                 padding: EdgeInsets.all(10),
                 children: [
-                  ListTile(
-                    trailing: Icon(Icons.sentiment_satisfied, color:  Color.fromARGB(255, 247, 243, 24)),
+                  ListTile( 
+                    trailing: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          feliz = !feliz;
+                        });
+                      },
+                      
+                      icon: Icon(feliz
+                      ? Icons.sentiment_satisfied
+                      : Icons.sentiment_dissatisfied, color: Colors.yellow,
+                    size: 40,
+                      ),
+                    ),
+                    
                     leading: Icon(Icons.person, color: Colors.blue),
                     title: Text("Ing. Israel Zurita"),
                     subtitle: Text("Desarrollo de Aplicaciones Web"),
