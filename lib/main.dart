@@ -34,7 +34,7 @@ class _DirectoriohorizontalState extends State<Directoriohorizontal> {
       home: Scaffold(
         appBar: AppBar(
         title: Text("Directorio IST"),
-        backgroundColor: const Color.fromARGB(255, 82, 249, 255),
+        backgroundColor: const Color.fromARGB(255, 241, 255, 86),
         foregroundColor: Colors.black
        ),
         body: Column(
@@ -47,30 +47,30 @@ class _DirectoriohorizontalState extends State<Directoriohorizontal> {
                   scrollDirection: Axis.horizontal,
                   children: [
                     CircleAvatar(
-                    backgroundImage: AssetImage("image/Carlos.jpeg"),
+                    backgroundImage: AssetImage("images/Carlos.jpeg"),
                     radius: (60)),
                 
                     CircleAvatar(
-                    backgroundImage: AssetImage("image/Christian.jpeg"),
+                    backgroundImage: AssetImage("images/Christian.jpeg"),
                     radius: (60)),
                 
                     CircleAvatar(
-                    backgroundImage: AssetImage("image/David.jpeg"),
+                    backgroundImage: AssetImage("images/David.jpeg"),
                     radius: (60)),
                 
                     CircleAvatar(
-                    backgroundImage: AssetImage("image/Fabian.jpeg"),
+                    backgroundImage: AssetImage("images/Fabian.jpeg"),
                     radius: (60)),
                 
                     CircleAvatar(
-                    backgroundImage: AssetImage("image/Joselyn.jpeg"),
+                    backgroundImage: AssetImage("images/Joselyn.jpeg"),
                     radius: (60)),
                     CircleAvatar(
-                    backgroundImage: AssetImage("image/Mishell.jpeg"),
+                    backgroundImage: AssetImage("images/Mishell.jpeg"),
                     radius: (60)),
                 
                     CircleAvatar(
-                    backgroundImage: AssetImage("image/Vanessa.jpeg"),
+                    backgroundImage: AssetImage("images/Vanessa.jpeg"),
                     radius: (60)),
                     
                   ],
@@ -100,6 +100,9 @@ class _DirectoriohorizontalState extends State<Directoriohorizontal> {
                     leading: Icon(Icons.person, color: Colors.blue),
                     title: Text("Ing. Israel Zurita"),
                     subtitle: Text("Desarrollo de Aplicaciones Web"),
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => DetalleDocente(),));
+                    },
                   ),
                   Divider(),
                   ListTile(
@@ -206,6 +209,22 @@ class _DirectoriohorizontalState extends State<Directoriohorizontal> {
           ],
         )
       ),
+    );
+  }
+}
+
+
+class DetalleDocente extends StatelessWidget {
+  const DetalleDocente({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Docente"),
+      backgroundColor: Colors.yellowAccent,
+      foregroundColor: Colors.black,
+      ),
+      body: Text("Docente 1"),
     );
   }
 }
